@@ -1,0 +1,157 @@
+/* Khai báo biến màu sắc */
+:root {
+    --primary-bg: #0a0a0a;
+    --football-color: #2ecc71;
+    --volleyball-color: #f39c12;
+    --text-white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --font-main: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--primary-bg);
+    color: var(--text-white);
+    overflow: hidden; /* Giữ trang web trong 1 khung hình */
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0; width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; }
+.highlight { color: var(--volleyball-color); }
+
+/* Hero Section */
+.hero-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+.side {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: flex 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    background-size: cover;
+    background-position: center;
+}
+
+.football { background-image: url('https://scontent.fsgn16-1.fna.fbcdn.net/v/t39.30808-6/624708329_923372626716003_1499627184276463194_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=7b2446&_nc_ohc=7NGSYFvUWGYQ7kNvwFBQB-V&_nc_oc=AdkYlUvATrdxw6xU4ZO9OLslTKh4-NWwEAYG0TluSy7ANI7_mCGLt4eeh1Bzq9uCOE6QXFk55uLpHCs24H-4L55J&_nc_zt=23&_nc_ht=scontent.fsgn16-1.fna&_nc_gid=CE2yjYZZkBjBrVJePYLVxA&oh=00_AftGe7iIFx6UCXKYXDW4eOEatOs91nCV4RG3Gz9EBc1tBw&oe=69A798E9'); }
+.volleyball { background-image: url('https://scontent.fsgn16-1.fna.fbcdn.net/v/t39.30808-6/615985098_906018511784748_6086315195466725440_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=108&ccb=1-7&_nc_sid=7b2446&_nc_ohc=-fIXOkB-tOYQ7kNvwE1XMnZ&_nc_oc=AdlBWh7fOE6hvycYcCxb3L_DlhKOGe6LIum_NmjWfX1eW7wqwJxjSNiAEQkXUmFvvoC_qe8-P6Sbyi_VWaOO2sTW&_nc_zt=23&_nc_ht=scontent.fsgn16-1.fna&_nc_gid=lN8HOEuhT3n1iw8Vekuyrw&oh=00_AfuHxjJrhfNhgvmBgXXfyiauvmjfiiQNR-zgGCmANiNjGw&oe=69A79997'); }
+
+.overlay {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    transition: 0.5s;
+}
+
+.side:hover { flex: 1.5; }
+.side:hover .overlay { background: rgba(0,0,0,0.3); }
+
+.content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.content h2 {
+    font-size: 4.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+/* Buttons */
+.btn {
+    margin-top: 20px;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-football { background: var(--football-color); color: white; }
+.btn-volleyball { background: var(--volleyball-color); color: white; }
+.btn:hover { transform: scale(1.1); box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(10px);
+    justify-content: center; align-items: center;
+}
+
+.modal-content {
+    background: #151515;
+    width: 85%; max-width: 1000px;
+    border-radius: 25px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-body { display: flex; flex-wrap: wrap; }
+.modal-image { flex: 1.2; min-width: 350px; }
+.modal-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.modal-text { flex: 1; padding: 50px; }
+.tag { 
+    display: inline-block; padding: 5px 15px; 
+    background: var(--glass-bg); border-radius: 5px; 
+    font-size: 0.8rem; margin-bottom: 15px;
+}
+
+.club-info-grid {
+    margin: 25px 0;
+    display: grid; gap: 15px;
+}
+
+.info-item {
+    padding: 15px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+}
+
+.btn-join {
+    width: 100%; padding: 18px; border: none;
+    border-radius: 12px; background: white; color: black;
+    font-weight: 700; cursor: pointer; transition: 0.3s;
+}
+.btn-join:hover { background: var(--volleyball-color); color: white; }
+
+.close-btn {
+    position: absolute; right: 25px; top: 20px;
+    font-size: 35px; color: white; cursor: pointer; z-index: 10;
+}

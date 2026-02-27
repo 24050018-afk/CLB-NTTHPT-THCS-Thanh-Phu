@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLB Thể Thao Trường PTDTNT THPT & THCS THẠNH PHÚ| Football & Volleyball</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">TRƯỜNG <span class="highlight">PTDTNT THPT & THCS THẠNH PHÚ</span></div>
+        <div class="nav-info"><span class="highlight">Học Sinh Thực hiện </span>| Sơn Thị Cẩm Hồng - Thạch Thị Bích Trân
+        </div>
+    </nav>
+
+    <main class="hero-container">
+        <section class="side football" id="football-section">
+            <div class="overlay"></div>
+            <div class="content">
+                <h2>Bóng Đá</h2>
+                <p>Nơi đam mê rực cháy trên sân cỏ</p>
+                <button class="btn btn-football" data-type="football">Xem chi tiết</button>
+            </div>
+        </section>
+
+        <section class="side volleyball" id="volleyball-section">
+            <div class="overlay"></div>
+            <div class="content">
+                <h2>Bóng Chuyền</h2>
+                <p>Sức mạnh của những cú đập bóng</p>
+                <button class="btn btn-volleyball" data-type="volleyball">Xem chi tiết</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="detailImg" src="" alt="Sports">
+                </div>
+                <div class="modal-text">
+                    <h2 id="modalTitle">Tiêu đề</h2>
+                    <div class="tag" id="modalTag">CLB Ngoại Khóa</div>
+                    <p id="modalDesc">Mô tả chi tiết...</p>
+                    
+                    <div class="club-info-grid">
+                        <div class="info-item">
+                            <strong>Lịch tập:</strong>
+                            <span id="modalSchedule">Thứ 2 - 4 - 6</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Địa điểm:</strong>
+                            <span id="modalLocation">Sân vận động trường</span>
+                        </div>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
